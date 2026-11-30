@@ -2,6 +2,13 @@
 
 O projeto segue o Versionamento Semântico.
 
+## [0.5.4] - 2026-11-30
+
+### Corrigido
+
+- Rodapé substituído por uma reprodução fiel do componente publicado no ClassAuthor.
+- Somente o nome e a versão do aplicativo foram adaptados para ClassSaga.
+
 ## [0.5.3] - 2026-11-30
 
 ### Corrigido
