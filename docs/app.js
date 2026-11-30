@@ -1,4 +1,15 @@
 const lessonUrl = 'https://luislindner.github.io/moodle-ifsc/tedpro/TGE101/';
+const students = {
+  '14617': { name: 'Aluno 14617', summary: 'Percurso completo, com retornos aos conceitos de DIKW e governança após a atividade.', sessions: '4 sessões · 58min ativos · 100% da aula', journey: ['29/11 19:43 — abriu a aula e leu até a seção 4', '29/11 20:04 — iniciou o primeiro vídeo; concluiu 87%', '29/11 20:18 — abriu o artigo de governança de dados', '29/11 20:41 — concluiu a síntese e a atividade'], attention: '12 destaques em 7 trechos · 5 post-its em 4 regiões · 2 desenhos', media: '2 vídeos iniciados · 1 concluído · 2 links externos abertos', activity: '3 de 3 atividades · média demonstrativa 8,7', signal: 'Engajamento consistente. Os retornos a DIKW após a atividade sugerem consulta produtiva, não necessariamente dificuldade.' },
+  '623': { name: 'Aluno 623', summary: 'Leitura interrompida antes das seções finais e uma atividade ainda não realizada.', sessions: '2 sessões · 31min ativos · 68% da aula', journey: ['26/11 18:02 — abriu a aula e leu até conceitos fundamentais', '26/11 18:21 — iniciou vídeo; assistiu 42%', '27/11 18:05 — retomou em DIKW e avançou até governança', '27/11 18:12 — saiu antes da seção 7'], attention: '7 destaques em 5 trechos · 2 post-its em 2 regiões · nenhum desenho', media: '1 vídeo iniciado · nenhum concluído · 1 artigo aberto', activity: '2 de 3 atividades · média demonstrativa 7,4', signal: 'Pode precisar de retomada. O abandono ocorre após a seção de governança; verificar extensão ou clareza da transição.' },
+  '981': { name: 'Aluno 981', summary: 'Percurso quase completo, com leitura contínua e poucas interrupções.', sessions: '3 sessões · 43min ativos · 91% da aula', journey: ['27/11 21:12 — leu abertura e capítulos 1 a 3', '28/11 21:38 — retomou em governança e abriu leitura externa', '28/11 22:05 — chegou à síntese e concluiu as atividades'], attention: '9 destaques em 6 trechos · 1 post-it · 1 desenho', media: '2 vídeos iniciados e concluídos · 1 artigo aberto', activity: '3 de 3 atividades · média demonstrativa 9,1', signal: 'Boa fluidez. O tempo de leitura abaixo da média e o alto desempenho sugerem material adequado a este perfil.' },
+};
+const pedagogicalInsights = [
+  ['Conteúdo', 'Conceitos fundamentais', 'Tempo e marcações altos', 'Adicionar exemplo visual da hierarquia DIKW'],
+  ['Fluxo', 'Antes de governança de dados', 'Queda de 22% no alcance', 'Reduzir a seção anterior ou criar uma transição'],
+  ['Mídia', 'Primeiro vídeo', 'Abandono concentrado em 04:12', 'Revisar o trecho ou inserir pergunta de retomada'],
+  ['Estrutura', 'Seções finais', '39% não chegam à seção 10', 'Encurtar a aula ou dividir em duas partes'],
+];
 const details = {
   highlights: { title: 'Destaques realizados', privacy: 'O trecho original da aula pode ser exibido; comentários privados permanecem ocultos.', rows: [
     ['Capítulo 1', '“gestão educacional se torna digital”', '17 destaques · 12 estudantes', 'gestão educacional se torna digital'],
@@ -37,7 +48,11 @@ document.querySelectorAll('.student-link').forEach((button) => button.addEventLi
   const match = [...student.options].find((option) => option.textContent === button.textContent);
   if (match) student.value = match.value;
   button.closest('tr').style.background = '#fff8ed';
+  renderStudent(button.dataset.student, true);
 }));
+document.getElementById('student').addEventListener('change', (event) => {
+  if (event.target.value !== 'all') { showView('students'); renderStudent(event.target.value, true); }
+});
 
 document.querySelectorAll('[data-demo-link]').forEach((link) => link.addEventListener('click', (event) => {
   event.preventDefault(); renderDetail('links', true);
@@ -58,10 +73,17 @@ function renderDetail(type, scroll = false) {
 
 function textFragment(text) { return `${lessonUrl}#:~:text=${encodeURIComponent(text)}`; }
 
+function renderStudent(id = '14617', scroll = false) {
+  const item = students[id] || students['14617'];
+  document.getElementById('studentDetail').innerHTML = `<div class="student-head"><div><p class="eyebrow">Percurso selecionado</p><h2>${item.name}</h2><p>${item.summary}</p></div><span class="privacy">Sem textos privados</span></div><div class="student-cards"><article><small>Presença</small><b>${item.sessions}</b></article><article><small>Atenção</small><b>${item.attention}</b></article><article><small>Mídia e links</small><b>${item.media}</b></article><article><small>Atividades</small><b>${item.activity}</b></article></div><div class="grid"><article class="panel"><p class="eyebrow">Linha do tempo</p><h2>Sessões e percurso</h2><ol class="timeline">${item.journey.map((step) => `<li>${step}</li>`).join('')}</ol></article><article class="panel insight"><p class="eyebrow">Leitura pedagógica</p><h2>Sinal para acompanhamento</h2><p>${item.signal}</p><a target="_blank" rel="noreferrer" href="${lessonUrl}">Abrir a aula completa</a></article></div>`;
+  if (scroll) document.getElementById('studentDetail').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
 function exportCsv() {
   const filters = ['course', 'lesson', 'period', 'student'].map((id) => document.getElementById(id).selectedOptions[0].textContent);
   const rows = [['Sala', filters[0]], ['Aula', filters[1]], ['Período', filters[2]], ['Estudante', filters[3]], [], ['Tipo', 'Seção ou recurso', 'Localização ou identificação', 'Quantidade']];
   Object.entries(details).forEach(([type, detail]) => detail.rows.forEach(([section, location, count]) => rows.push([type, section, location, count])));
+  rows.push([], ['Recomendações pedagógicas'], ['Dimensão', 'Local', 'Evidência', 'Ação sugerida'], ...pedagogicalInsights);
   const csv = '\uFEFF' + rows.map((row) => row.map(csvCell).join(';')).join('\r\n');
   const link = document.createElement('a');
   link.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
@@ -72,3 +94,4 @@ function exportCsv() {
 function csvCell(value = '') { return `"${String(value).replaceAll('"', '""')}"`; }
 
 renderDetail('postits');
+renderStudent();

@@ -2,6 +2,15 @@
 
 O projeto segue o Versionamento Semântico.
 
+## [0.3.0] - 2026-11-30
+
+### Adicionado
+
+- Trajetória detalhada por estudante, com sessões, progresso, percurso, mídia e atividades.
+- Diagnóstico do conteúdo por seção, alcance, permanência, interações e abandono.
+- Recomendações pedagógicas derivadas dos sinais demonstrativos.
+- Mapa de calor da aula e análise dos pontos de interrupção e retorno.
+
 ## [0.2.0] - 2026-11-30
 
 ### Adicionado
