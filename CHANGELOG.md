@@ -2,6 +2,14 @@
 
 O projeto segue o Versionamento Semântico.
 
+## [0.4.0] - 2026-11-30
+
+### Adicionado
+
+- Relatório pedagógico próprio para impressão e PDF, separado da interface operacional.
+- Resumo executivo, interpretação dos indicadores, achados, recomendações e conclusão.
+- Contexto dos filtros, trajetória individual quando selecionada e notas metodológicas.
+
 ## [0.3.0] - 2026-11-30
 
 ### Adicionado
