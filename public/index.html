@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ClassSaga — Relatórios e trajetórias</title>
+  <link rel="icon" href="assets/classsaga-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=0.1.0">
+</head>
+<body>
+  <header class="topbar">
+    <a href="./" class="brand"><img src="assets/classsaga-logo.svg" alt="ClassSaga — Relatórios e trajetórias"></a>
+    <nav><a href="https://rgbittencourt.github.io/classacervo/"><img src="assets/classacervo-mark.svg" alt="">ClassAcervo</a><a href="https://rgbittencourt.github.io/classpuente/public/"><img src="assets/classpuente-mark.svg" alt="">ClassPuente</a></nav>
+  </header>
+  <main>
+    <section class="intro"><p class="eyebrow">Visão pedagógica integrada</p><h1>Relatórios que contam a trajetória da aprendizagem.</h1><p>Veja onde a turma esteve, com quais conteúdos interagiu e como avançou — sem expor as anotações privadas dos estudantes.</p><span class="demo">Demonstração com dados fictícios</span></section>
+
+    <section class="filters" aria-label="Filtros do relatório">
+      <label>Sala<select id="course"><option value="all">Todas as salas</option><option value="tge" selected>Tecnologias na Gestão Educacional</option></select></label>
+      <label>Aula<select id="lesson"><option value="all">Todas as aulas</option><option value="tge101" selected>Semana 1 — Fundamentos</option><option value="tge102">Semana 2 — Governo Digital</option></select></label>
+      <label>Período<select id="period"><option>Últimos 7 dias</option><option selected>Últimos 30 dias</option><option>Todo o período</option></select></label>
+      <label>Estudante<select id="student"><option value="all">Toda a turma</option><option value="14617">Aluno 14617</option><option value="623">Aluno 623</option></select></label>
+    </section>
+
+    <section class="tabs" aria-label="Tipo de relatório"><button class="active" data-view="overview">Visão geral</button><button data-view="students">Por estudante</button><button data-view="content">Conteúdos e interações</button></section>
+
+    <section id="overview" class="view active">
+      <div class="metrics"><article><strong>18</strong><span>estudantes ativos</span></article><article><strong>6h 42min</strong><span>tempo ativo estimado</span></article><article><strong>73</strong><span>destaques</span></article><article><strong>24</strong><span>post-its</span></article><article><strong>81%</strong><span>conclusão da aula</span></article></div>
+      <div class="grid">
+        <article class="panel"><header><div><p class="eyebrow">Atenção da turma</p><h2>Trechos mais destacados</h2></div></header><ol class="rank"><li><b>“gestão educacional se torna digital”</b><span>12 estudantes · 17 destaques</span></li><li><b>“dado, informação, conhecimento e sabedoria”</b><span>9 estudantes · 13 destaques</span></li><li><b>“governança de dados”</b><span>7 estudantes · 8 destaques</span></li></ol></article>
+        <article class="panel"><header><div><p class="eyebrow">Distribuição</p><h2>Interações registradas</h2></div></header><div class="bars"><p><span>Destaques</span><b style="--value:88%">73</b></p><p><span>Post-its</span><b style="--value:52%">24</b></p><p><span>Desenhos</span><b style="--value:38%">16</b></p><p><span>Links</span><b style="--value:64%">41</b></p></div></article>
+      </div>
+    </section>
+
+    <section id="students" class="view">
+      <article class="panel"><header><div><p class="eyebrow">Trajetória individual</p><h2>Participação por estudante</h2></div><span class="privacy">Textos privados não são exibidos</span></header><div class="table-wrap"><table><thead><tr><th>Estudante</th><th>Sessões</th><th>Tempo ativo</th><th>Destaques</th><th>Post-its</th><th>Atividades</th></tr></thead><tbody><tr><td><button class="student-link">Aluno 14617</button></td><td>4</td><td>58min</td><td>12</td><td>5</td><td>3/3</td></tr><tr><td><button class="student-link">Aluno 623</button></td><td>2</td><td>31min</td><td>7</td><td>2</td><td>2/3</td></tr><tr><td><button class="student-link">Aluno 981</button></td><td>3</td><td>43min</td><td>9</td><td>1</td><td>3/3</td></tr></tbody></table></div></article>
+    </section>
+
+    <section id="content" class="view">
+      <div class="grid"><article class="panel"><p class="eyebrow">Mídia</p><h2>Vídeos da aula</h2><div class="media-row"><div><b>Gestão e transformação digital</b><span>14 iniciaram · 10 concluíram</span></div><strong>71%</strong></div><div class="media-row"><div><b>Dados para decisão educacional</b><span>11 iniciaram · 8 concluíram</span></div><strong>73%</strong></div></article><article class="panel"><p class="eyebrow">Materiais externos</p><h2>Links mais acessados</h2><ol class="rank"><li><b>Artigo: Governança de dados</b><span>18 aberturas · 13 estudantes</span></li><li><b>Leitura complementar: DIKW</b><span>12 aberturas · 9 estudantes</span></li></ol></article></div>
+    </section>
+  </main>
+  <footer><img src="assets/classsaga-mark.svg" alt=""><span><b>ClassSaga v0.1.0</b> · Relatórios e trajetórias</span><span>Desenvolvido pelo Prof. Rogério Bittencourt · INOVALAB — IFSC</span></footer>
+  <script src="app.js?v=0.1.0"></script>
+</body></html>

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "evt-tge101-001",
+  "type": "annotation.highlight.created",
+  "occurredAt": "2026-11-30T12:00:00-03:00",
+  "context": {
+    "platformId": "moodle-ifsc",
+    "courseId": "2615",
+    "cohortId": "tge-2026",
+    "resourceId": "tge101",
+    "actorId": "opaque-14617",
+    "sessionId": "session-01"
+  },
+  "data": {
+    "selectedText": "gestão educacional se torna digital",
+    "color": "yellow",
+    "position": { "paragraph": 3 }
+  }
+}

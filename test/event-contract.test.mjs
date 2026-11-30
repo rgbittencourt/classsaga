@@ -1,0 +1,18 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { toSafeLearningEvent, validateLearningEvent } from '../src/event-contract.mjs';
+
+const event = {
+  schemaVersion: 1, id: 'evt-1', type: 'annotation.highlight.created', occurredAt: '2026-11-30T12:00:00-03:00',
+  context: { platformId: 'moodle-ifsc', courseId: '2615', resourceId: 'tge101', actorId: 'opaque-14617', sessionId: 's1' },
+  data: { selectedText: 'gestão educacional se torna digital', color: 'yellow', position: { paragraph: 3 } },
+};
+
+test('aceita trecho destacado sem comentário privado', () => assert.equal(validateLearningEvent(event).ok, true));
+test('recusa texto privado de nota', () => assert.equal(validateLearningEvent({ ...event, data: { noteText: 'minha reflexão' } }).ok, false));
+test('normaliza evento seguro preservando identidade pseudônima', () => {
+  const result = toSafeLearningEvent(event);
+  assert.equal(result.ok, true);
+  assert.equal(result.event.context.actorId, 'opaque-14617');
+  assert.equal(result.event.data.selectedText, 'gestão educacional se torna digital');
+});

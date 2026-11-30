@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title>Marca do ClassSaga</title>
+  <desc>Janela em arco com três barras crescentes e a linha da trajetória; a barra mais alta, acesa, é o ponto atual da história.</desc>
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="#fff8ed"/>
+  <g transform="translate(17.07 17.07) scale(1.0667)"><path d="M16 88V44A32 32 0 0 1 80 44V88Z" fill="#14213D"/><rect x="27" y="62" width="10" height="18" fill="#fff8ed"/><rect x="43" y="50" width="10" height="30" fill="#fff8ed"/><rect x="59" y="38" width="10" height="42" fill="#e76f51"/><path d="M24 80H72" stroke="#fff8ed" stroke-width="3" stroke-linecap="round"/><path d="M32 54L48 42L64 30" fill="none" stroke="#fff8ed" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="54" r="3.5" fill="#fff8ed"/><circle cx="48" cy="42" r="3.5" fill="#fff8ed"/><circle cx="64" cy="30" r="3.5" fill="#e76f51"/></g>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160" role="img" aria-labelledby="title desc">
+  <title>ClassSaga</title>
+  <desc>Logo do ClassSaga.</desc>
+  <g transform="translate(8 8) scale(1.1875)"><rect x="0" y="0" width="120" height="120" rx="28" fill="#fff8ed" stroke="#e5dccb" stroke-width="1.5"/><g transform="translate(13 13) scale(1.0)"><path d="M16 88V44A32 32 0 0 1 80 44V88Z" fill="#14213D"/><rect x="27" y="62" width="10" height="18" fill="#fff8ed"/><rect x="43" y="50" width="10" height="30" fill="#fff8ed"/><rect x="59" y="38" width="10" height="42" fill="#e76f51"/><path d="M24 80H72" stroke="#fff8ed" stroke-width="3" stroke-linecap="round"/><path d="M32 54L48 42L64 30" fill="none" stroke="#fff8ed" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="54" r="3.5" fill="#fff8ed"/><circle cx="48" cy="42" r="3.5" fill="#fff8ed"/><circle cx="64" cy="30" r="3.5" fill="#e76f51"/></g></g>
+  <text x="180" y="94" fill="#14213D" font-family="'DM Sans', Inter, Arial, sans-serif" font-size="68" font-weight="800" letter-spacing="-3">Class<tspan fill="#BF4C34" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400" letter-spacing="-1">Saga</tspan></text>
+  <text x="182" y="126" fill="#657084" font-family="'DM Mono', 'Courier New', monospace" font-size="15" letter-spacing="3.2">RELATÓRIOS E TRAJETÓRIAS</text>
+</svg>
