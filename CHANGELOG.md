@@ -2,6 +2,12 @@
 
 O projeto segue o Versionamento Semântico.
 
+## [0.1.1] - 2026-11-30
+
+### Corrigido
+
+- Organização da interface na pasta aceita pelo GitHub Pages.
+
 ## [0.1.0] - 2026-11-30
 
 ### Adicionado
