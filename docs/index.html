@@ -4,7 +4,7 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>ClassSaga — Relatórios e trajetórias</title>
   <link rel="icon" href="assets/classsaga-mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=0.1.1">
+  <link rel="stylesheet" href="styles.css?v=0.2.0">
 </head>
 <body>
   <header class="topbar">
@@ -21,14 +21,16 @@
       <label>Estudante<select id="student"><option value="all">Toda a turma</option><option value="14617">Aluno 14617</option><option value="623">Aluno 623</option></select></label>
     </section>
 
-    <section class="tabs" aria-label="Tipo de relatório"><button class="active" data-view="overview">Visão geral</button><button data-view="students">Por estudante</button><button data-view="content">Conteúdos e interações</button></section>
+    <section class="report-tools" aria-label="Exportação do relatório"><div><b>Relatório da seleção atual</b><span>Os arquivos respeitam os filtros de sala, aula, período e estudante.</span></div><button id="exportCsv" type="button">↓ Exportar CSV</button><button id="exportPdf" type="button">▣ Imprimir / PDF</button></section>
+    <section class="tabs" aria-label="Tipo de relatório"><button class="active" data-view="overview">Visão geral</button><button data-view="students">Por estudante</button><button data-view="content">Conteúdos e interações</button><button data-view="locations">Mapa da aula</button></section>
 
     <section id="overview" class="view active">
       <div class="metrics"><article><strong>18</strong><span>estudantes ativos</span></article><article><strong>6h 42min</strong><span>tempo ativo estimado</span></article><article><strong>73</strong><span>destaques</span></article><article><strong>24</strong><span>post-its</span></article><article><strong>81%</strong><span>conclusão da aula</span></article></div>
       <div class="grid">
-        <article class="panel"><header><div><p class="eyebrow">Atenção da turma</p><h2>Trechos mais destacados</h2></div></header><ol class="rank"><li><b>“gestão educacional se torna digital”</b><span>12 estudantes · 17 destaques</span></li><li><b>“dado, informação, conhecimento e sabedoria”</b><span>9 estudantes · 13 destaques</span></li><li><b>“governança de dados”</b><span>7 estudantes · 8 destaques</span></li></ol></article>
-        <article class="panel"><header><div><p class="eyebrow">Distribuição</p><h2>Interações registradas</h2></div></header><div class="bars"><p><span>Destaques</span><b style="--value:88%">73</b></p><p><span>Post-its</span><b style="--value:52%">24</b></p><p><span>Desenhos</span><b style="--value:38%">16</b></p><p><span>Links</span><b style="--value:64%">41</b></p></div></article>
+        <article class="panel"><header><div><p class="eyebrow">Atenção da turma</p><h2>Trechos mais destacados</h2></div><span class="hint">Clique para abrir na aula</span></header><ol class="rank linked"><li><a target="_blank" rel="noreferrer" href="https://luislindner.github.io/moodle-ifsc/tedpro/TGE101/#:~:text=gest%C3%A3o%20educacional%20se%20torna%20digital"><b>“gestão educacional se torna digital”</b><span>Capítulo 1 · 12 estudantes · 17 destaques</span></a></li><li><a target="_blank" rel="noreferrer" href="https://luislindner.github.io/moodle-ifsc/tedpro/TGE101/#:~:text=dado%2C%20informa%C3%A7%C3%A3o%2C%20conhecimento%20e%20sabedoria"><b>“dado, informação, conhecimento e sabedoria”</b><span>Objetivos de aprendizagem · 9 estudantes · 13 destaques</span></a></li><li><a target="_blank" rel="noreferrer" href="https://luislindner.github.io/moodle-ifsc/tedpro/TGE101/#:~:text=governan%C3%A7a%20de%20dados"><b>“governança de dados”</b><span>Capítulo 3 · 7 estudantes · 8 destaques</span></a></li></ol></article>
+        <article class="panel"><header><div><p class="eyebrow">Distribuição</p><h2>Interações registradas</h2></div><span class="hint">Clique para detalhar</span></header><div class="bars"><button data-detail="highlights"><span>Destaques</span><b style="--value:88%">73</b></button><button data-detail="postits"><span>Post-its</span><b style="--value:52%">24</b></button><button data-detail="drawings"><span>Desenhos</span><b style="--value:38%">16</b></button><button data-detail="links"><span>Links e artigos</span><b style="--value:64%">41</b></button><button data-detail="videos"><span>Vídeos</span><b style="--value:57%">25</b></button></div></article>
       </div>
+      <article id="interactionDetail" class="panel detail-panel" aria-live="polite"><header><div><p class="eyebrow">Detalhamento</p><h2 id="detailTitle">Post-its inseridos</h2></div><span class="privacy">Localização visível · texto privado oculto</span></header><div id="detailBody"></div></article>
     </section>
 
     <section id="students" class="view">
@@ -36,9 +38,10 @@
     </section>
 
     <section id="content" class="view">
-      <div class="grid"><article class="panel"><p class="eyebrow">Mídia</p><h2>Vídeos da aula</h2><div class="media-row"><div><b>Gestão e transformação digital</b><span>14 iniciaram · 10 concluíram</span></div><strong>71%</strong></div><div class="media-row"><div><b>Dados para decisão educacional</b><span>11 iniciaram · 8 concluíram</span></div><strong>73%</strong></div></article><article class="panel"><p class="eyebrow">Materiais externos</p><h2>Links mais acessados</h2><ol class="rank"><li><b>Artigo: Governança de dados</b><span>18 aberturas · 13 estudantes</span></li><li><b>Leitura complementar: DIKW</b><span>12 aberturas · 9 estudantes</span></li></ol></article></div>
+      <div class="grid"><article class="panel"><p class="eyebrow">Mídia identificada</p><h2>Vídeos da aula</h2><div class="media-row"><div><b>Gestão e transformação digital</b><span>YouTube · 14 iniciaram · 10 concluíram · média assistida: 6min 18s</span></div><strong>71%</strong></div><div class="media-row"><div><b>Dados para decisão educacional</b><span>YouTube · 11 iniciaram · 8 concluíram · média assistida: 4min 42s</span></div><strong>73%</strong></div></article><article class="panel"><p class="eyebrow">Materiais externos identificados</p><h2>Links e artigos acessados</h2><ol class="rank linked"><li><a href="#" data-demo-link><b>Artigo: Governança de dados na educação</b><span>PDF externo · 18 aberturas · 13 estudantes · última: 29/11/2026</span></a></li><li><a href="#" data-demo-link><b>Leitura complementar: Pirâmide DIKW</b><span>Página externa · 12 aberturas · 9 estudantes · última: 28/11/2026</span></a></li></ol></article></div>
     </section>
+    <section id="locations" class="view"><article class="panel"><header><div><p class="eyebrow">Mapa da aula</p><h2>Onde ocorreram as interações</h2></div><span class="privacy">Sem conteúdo privado</span></header><div class="location-list"><a target="_blank" href="https://luislindner.github.io/moodle-ifsc/tedpro/TGE101/#:~:text=gest%C3%A3o%20educacional%20se%20torna%20digital"><b>Capítulo 1 — O que muda quando a gestão se torna digital</b><span>31 destaques · 9 post-its · 6 desenhos · abrir exatamente na aula</span></a><a target="_blank" href="https://luislindner.github.io/moodle-ifsc/tedpro/TGE101/#:~:text=dado%2C%20informa%C3%A7%C3%A3o%2C%20conhecimento%20e%20sabedoria"><b>Objetivos de aprendizagem — Hierarquia DIKW</b><span>18 destaques · 7 post-its · 4 desenhos · abrir exatamente na aula</span></a><a target="_blank" href="https://luislindner.github.io/moodle-ifsc/tedpro/TGE101/#:~:text=governan%C3%A7a%20de%20dados"><b>Capítulo 3 — Governança de dados</b><span>14 destaques · 5 post-its · 3 desenhos · abrir exatamente na aula</span></a></div></article></section>
   </main>
-  <footer><img src="assets/classsaga-mark.svg" alt=""><span><b>ClassSaga v0.1.1</b> · Relatórios e trajetórias</span><span>Desenvolvido pelo Prof. Rogério Bittencourt · INOVALAB — IFSC</span></footer>
-  <script src="app.js?v=0.1.1"></script>
+  <footer><img src="assets/classsaga-mark.svg" alt=""><span><b>ClassSaga v0.2.0</b> · Relatórios e trajetórias</span><span>Desenvolvido pelo Prof. Rogério Bittencourt · INOVALAB — IFSC</span></footer>
+  <script src="app.js?v=0.2.0"></script>
 </body></html>

@@ -2,6 +2,15 @@
 
 O projeto segue o Versionamento Semântico.
 
+## [0.2.0] - 2026-11-30
+
+### Adicionado
+
+- Abertura de trechos e localizações diretamente no ponto correspondente da aula.
+- Detalhamento de destaques, post-its, desenhos, links, artigos e vídeos.
+- Mapa da aula com capítulos e regiões que concentraram interações.
+- Exportação da seleção atual em CSV e impressão ou geração de PDF.
+
 ## [0.1.1] - 2026-11-30
 
 ### Corrigido
