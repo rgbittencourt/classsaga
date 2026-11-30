@@ -9,7 +9,13 @@
     "cohortId": "tge-2026",
     "resourceId": "tge101",
     "actorId": "opaque-14617",
-    "sessionId": "session-01"
+    "sessionId": "session-01",
+    "device": {
+      "type": "desktop",
+      "osFamily": "Windows",
+      "browserFamily": "Chrome",
+      "viewportClass": "large"
+    }
   },
   "data": {
     "selectedText": "gestão educacional se torna digital",

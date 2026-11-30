@@ -2,6 +2,18 @@
 
 O projeto segue o Versionamento Semântico.
 
+## [0.5.0] - 2026-11-30
+
+### Adicionado
+
+- Relatórios de acesso por desktop, smartphone e tablet, com sistema e navegador normalizados.
+- Eventos de solicitação de impressão, encerramento do fluxo e geração de PDF.
+- Detalhamento por estudante, data, horário e dispositivo.
+
+### Alterado
+
+- Interface refinada com hierarquia visual mais clean, elegante e profissional.
+
 ## [0.4.0] - 2026-11-30
 
 ### Adicionado

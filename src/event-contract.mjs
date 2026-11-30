@@ -6,6 +6,8 @@ export const EVENT_TYPES = Object.freeze([
   'annotation.note.created', 'annotation.postit.created', 'annotation.drawing.created',
   'media.started', 'media.progressed', 'media.completed',
   'link.opened', 'activity.started', 'activity.attempted', 'activity.completed', 'grade.recorded',
+  'print.requested', 'print.flow_closed', 'export.pdf.generated', 'export.csv.generated',
+  'device.session_classified',
 ]);
 
 export function validateLearningEvent(event) {
@@ -33,9 +35,21 @@ export function toSafeLearningEvent(event) {
         platformId: String(event.context.platformId), courseId: String(event.context.courseId),
         resourceId: String(event.context.resourceId), actorId: String(event.context.actorId),
         sessionId: String(event.context.sessionId || ''), cohortId: String(event.context.cohortId || ''),
+        device: normalizeDevice(event.context.device),
       },
       data: structuredClone(event.data || {}),
     },
+  };
+}
+
+function normalizeDevice(device = {}) {
+  const allowedTypes = new Set(['desktop', 'smartphone', 'tablet', 'other']);
+  const type = allowedTypes.has(device.type) ? device.type : 'other';
+  return {
+    type,
+    osFamily: String(device.osFamily || 'não identificado'),
+    browserFamily: String(device.browserFamily || 'não identificado'),
+    viewportClass: String(device.viewportClass || ''),
   };
 }
 

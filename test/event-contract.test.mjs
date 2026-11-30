@@ -16,3 +16,10 @@ test('normaliza evento seguro preservando identidade pseudônima', () => {
   assert.equal(result.event.context.actorId, 'opaque-14617');
   assert.equal(result.event.data.selectedText, 'gestão educacional se torna digital');
 });
+test('registra solicitação de impressão e dispositivo sem guardar user agent bruto', () => {
+  const result = toSafeLearningEvent({ ...event, type: 'print.requested', context: { ...event.context, device: { type: 'smartphone', osFamily: 'Android', browserFamily: 'Chrome', userAgent: 'não deve ser copiado' } }, data: { source: 'lesson-print-button' } });
+  assert.equal(result.ok, true);
+  assert.equal(result.event.context.device.type, 'smartphone');
+  assert.equal(result.event.context.device.osFamily, 'Android');
+  assert.equal('userAgent' in result.event.context.device, false);
+});
