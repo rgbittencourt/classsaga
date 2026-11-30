@@ -2,6 +2,14 @@
 
 O projeto segue o Versionamento Semântico.
 
+## [0.5.2] - 2026-11-30
+
+### Documentação
+
+- Manual de uso para professores.
+- Manual de integração para eventos, dispositivos, impressão/PDF e privacidade.
+- Acesso ao manual incluído no cabeçalho institucional.
+
 ## [0.5.1] - 2026-11-30
 
 ### Corrigido
