@@ -1,4 +1,5 @@
 const lessonUrl = 'https://luislindner.github.io/moodle-ifsc/tedpro/TGE101/';
+const defaultOrigin = { course: 'Tecnologias na Gestão Educacional', lesson: 'Semana 1 — Fundamentos' };
 const students = {
   '14617': { name: 'Aluno 14617', summary: 'Percurso completo, com retornos aos conceitos de DIKW e governança após a atividade.', sessions: '4 sessões · 58min ativos · 100% da aula', journey: ['29/11 19:43 — abriu no desktop e leu até a seção 4', '29/11 20:04 — iniciou o primeiro vídeo; concluiu 87%', '29/11 20:18 — abriu o artigo de governança de dados', '29/11 20:44 — gerou PDF no desktop'], attention: '12 destaques em 7 trechos · 5 post-its em 4 regiões · 2 desenhos', media: '2 vídeos iniciados · 1 concluído · 2 links externos abertos', device: 'Desktop Windows/Chrome + smartphone iOS/Safari', print: '2 solicitações de impressão · 1 PDF gerado', activity: '3 de 3 atividades · média demonstrativa 8,7', signal: 'Engajamento consistente. Os retornos a DIKW após a atividade sugerem consulta produtiva, não necessariamente dificuldade.' },
   '623': { name: 'Aluno 623', summary: 'Leitura interrompida antes das seções finais e uma atividade ainda não realizada.', sessions: '2 sessões · 31min ativos · 68% da aula', journey: ['26/11 18:02 — abriu no smartphone e leu até conceitos fundamentais', '26/11 18:21 — iniciou vídeo; assistiu 42%', '27/11 18:05 — retomou em DIKW e avançou até governança', '27/11 18:11 — abriu o fluxo de impressão no Android'], attention: '7 destaques em 5 trechos · 2 post-its em 2 regiões · nenhum desenho', media: '1 vídeo iniciado · nenhum concluído · 1 artigo aberto', device: 'Smartphone Android/Chrome', print: '1 solicitação; conclusão física não confirmável', activity: '2 de 3 atividades · média demonstrativa 7,4', signal: 'Pode precisar de retomada. O abandono ocorre após a seção de governança; verificar extensão ou clareza da transição.' },
@@ -60,6 +61,7 @@ document.querySelectorAll('.student-link').forEach((button) => button.addEventLi
 document.getElementById('student').addEventListener('change', (event) => {
   if (event.target.value !== 'all') { showView('students'); renderStudent(event.target.value, true); }
 });
+['course', 'lesson'].forEach((id) => document.getElementById(id).addEventListener('change', updateContextVisibility));
 
 document.querySelectorAll('[data-demo-link]').forEach((link) => link.addEventListener('click', (event) => {
   event.preventDefault(); renderDetail('links', true);
@@ -74,7 +76,7 @@ function renderDetail(type, scroll = false) {
   const detail = details[type];
   document.getElementById('detailTitle').textContent = detail.title;
   document.querySelector('#interactionDetail .privacy').textContent = detail.privacy;
-  document.getElementById('detailBody').innerHTML = `<div class="detail-table">${detail.rows.map(([section, location, count, text]) => `<a target="_blank" rel="noreferrer" href="${textFragment(text)}"><span class="type">${section}</span><b>${location}</b><small>${count}</small><em>Abrir no ponto da aula</em></a>`).join('')}</div>`;
+  document.getElementById('detailBody').innerHTML = `<div class="detail-table">${detail.rows.map(([section, location, count, text]) => `<a target="_blank" rel="noreferrer" href="${textFragment(text)}">${originBadges()}<span class="type">${section}</span><b>${location}</b><small>${count}</small><em>Abrir no ponto da aula</em></a>`).join('')}</div>`;
   if (scroll) document.getElementById('interactionDetail').scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 
@@ -89,7 +91,7 @@ function renderStudent(id = '14617', scroll = false) {
 function renderDevice(type) {
   const item = deviceDetails[type];
   document.getElementById('deviceLogTitle').textContent = `Acessos por ${item.title.toLowerCase()}`;
-  document.getElementById('deviceLogBody').innerHTML = `<div class="table-wrap"><table><thead><tr><th>Estudante</th><th>Sessões</th><th>Sistema e navegador</th><th>Tempo e progresso</th></tr></thead><tbody>${item.rows.map((row) => `<tr>${row.map((cell) => `<td>${cell}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  document.getElementById('deviceLogBody').innerHTML = `<div class="table-wrap"><table><thead><tr><th>Estudante</th><th>Sessões</th><th>Sistema e navegador</th><th>Tempo e progresso</th></tr></thead><tbody>${item.rows.map((row) => `<tr>${row.map((cell, index) => `<td>${index === 0 ? originBadges() : ''}${cell}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   const panel = document.getElementById('deviceLog'); panel.hidden = false; panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 
@@ -118,7 +120,7 @@ function generatePedagogicalReport() {
   const now = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'long', timeStyle: 'short' }).format(new Date());
   const studentSection = selectedStudent ? `<section><h2>Trajetória do estudante selecionado</h2><p class="report-lead"><b>${selectedStudent.name}:</b> ${selectedStudent.summary}</p><div class="report-facts"><p><b>Presença e percurso</b>${selectedStudent.sessions}</p><p><b>Marcas de atenção</b>${selectedStudent.attention}</p><p><b>Dispositivos</b>${selectedStudent.device}</p><p><b>Impressão e PDF</b>${selectedStudent.print}</p><p><b>Mídia e materiais</b>${selectedStudent.media}</p><p><b>Atividades</b>${selectedStudent.activity}</p></div><h3>Linha do tempo observada</h3><ol>${selectedStudent.journey.map((item) => `<li>${item}</li>`).join('')}</ol><div class="report-callout"><b>Interpretação pedagógica</b><p>${selectedStudent.signal}</p></div></section>` : `<section><h2>Leitura da turma</h2><p>O relatório agrega 18 estudantes ativos. A turma apresenta bom envolvimento no início da aula, com redução progressiva de alcance nas seções finais. Os indicadores coletivos devem orientar a revisão do material, mas não devem ser usados isoladamente para classificar ou avaliar estudantes.</p></section>`;
   document.getElementById('printReport').innerHTML = `
-    <section class="report-cover"><img src="assets/classsaga-logo.svg" alt="ClassSaga"><p class="report-kicker">Relatório pedagógico analítico</p><h1>${selected.lesson}</h1><p class="report-subtitle">${selected.course}</p><dl><div><dt>Período analisado</dt><dd>${selected.period}</dd></div><div><dt>Recorte</dt><dd>${selected.student}</dd></div><div><dt>Gerado em</dt><dd>${now}</dd></div><div><dt>Versão</dt><dd>ClassSaga v0.6.0</dd></div></dl><p class="report-notice">Demonstração com dados fictícios. Textos privados de anotações, post-its e desenhos não integram este relatório.</p></section>
+    <section class="report-cover"><img src="assets/classsaga-logo.svg" alt="ClassSaga"><p class="report-kicker">Relatório pedagógico analítico</p><h1>${selected.lesson}</h1><p class="report-subtitle">${selected.course}</p><dl><div><dt>Período analisado</dt><dd>${selected.period}</dd></div><div><dt>Recorte</dt><dd>${selected.student}</dd></div><div><dt>Gerado em</dt><dd>${now}</dd></div><div><dt>Versão</dt><dd>ClassSaga v0.6.1</dd></div></dl><p class="report-notice">Demonstração com dados fictícios. Textos privados de anotações, post-its e desenhos não integram este relatório.</p></section>
     <section><p class="report-kicker">Síntese</p><h2>Resumo executivo</h2><p class="report-lead">A aula apresenta <b>forte atenção nos conceitos introdutórios</b>, especialmente em transformação digital e hierarquia DIKW. O envolvimento permanece qualitativamente relevante em governança de dados, porém há uma <b>queda de alcance antes dessa seção</b>. As seções finais concentram menos permanência e menos interações, sugerindo que extensão, densidade ou posicionamento podem estar dificultando a continuidade.</p><div class="report-metrics"><div><strong>18</strong><span>estudantes ativos</span></div><div><strong>6h 42min</strong><span>tempo ativo</span></div><div><strong>73</strong><span>destaques</span></div><div><strong>24</strong><span>post-its</span></div><div><strong>81%</strong><span>conclusão</span></div></div><div class="report-callout"><b>Conclusão principal</b><p>O material desperta interesse e provoca leitura ativa, mas pode ser reorganizado para distribuir melhor a carga cognitiva e aumentar a chegada às seções finais.</p></div></section>
     ${studentSection}
     <section><h2>Achados por conteúdo</h2><table><thead><tr><th>Seção</th><th>Evidência observada</th><th>Interpretação</th></tr></thead><tbody><tr><td>Abertura e capítulo 1</td><td>18 estudantes; 8min40s; 31 destaques; 9 post-its</td><td>Entrada forte e conteúdo reconhecido como relevante. Preservar a estrutura.</td></tr><tr><td>Conceitos fundamentais — DIKW</td><td>Maior tempo médio e 39 interações</td><td>Pode indicar interesse e também complexidade. Um exemplo gráfico ajudaria a consolidar o conceito.</td></tr><tr><td>Governança de dados</td><td>14 estudantes chegaram; interação boa entre os presentes</td><td>O conteúdo funciona, mas perde leitores antes de começar. Melhorar a transição ou reduzir o bloco anterior.</td></tr><tr><td>Evidências e cautelas</td><td>11 chegaram; 5 saídas; permanência de 3min17s</td><td>Trecho importante com baixo alcance. Reposicionar, dividir ou converter em recurso visual.</td></tr><tr><td>Síntese</td><td>9 chegaram; 2min08s; poucas marcações</td><td>Apenas metade alcança o encerramento. A extensão total da aula merece revisão.</td></tr></tbody></table></section>
@@ -131,5 +133,35 @@ function generatePedagogicalReport() {
 
 function csvCell(value = '') { return `"${String(value).replaceAll('"', '""')}"`; }
 
+function originBadges(origin = defaultOrigin) {
+  return `<span class="origin-context"><span class="origin-course">Sala: ${origin.course}</span><span class="origin-lesson">Aula: ${origin.lesson}</span></span>`;
+}
+
+function annotateStaticOrigins() {
+  const blocks = document.querySelectorAll('.rank li a, .media-row>div, .lesson-map a');
+  blocks.forEach((element) => {
+    if (!element.querySelector(':scope > .origin-context')) element.insertAdjacentHTML('afterbegin', originBadges());
+  });
+  document.querySelectorAll('#students tbody tr, #printLog tbody tr, .content-table tbody tr').forEach((row) => {
+    const cell = row.querySelector('td');
+    if (cell && !cell.querySelector('.origin-context')) cell.insertAdjacentHTML('afterbegin', originBadges());
+  });
+}
+
+function updateContextVisibility() {
+  const allCourses = document.getElementById('course').value === 'all';
+  const allLessons = document.getElementById('lesson').value === 'all';
+  document.body.classList.toggle('show-course-origins', allCourses);
+  document.body.classList.toggle('show-lesson-origins', allLessons);
+  const scope = document.getElementById('contextScope');
+  scope.hidden = !allCourses && !allLessons;
+  if (scope.hidden) return;
+  const dimensions = [allCourses ? 'a sala' : '', allLessons ? 'a aula' : ''].filter(Boolean).join(' e ');
+  document.getElementById('contextScopeTitle').textContent = allCourses && allLessons ? 'Todas as salas e todas as aulas' : allCourses ? 'Todas as salas' : 'Todas as aulas';
+  document.getElementById('contextScopeText').textContent = `Os indicadores estão agregados. Cada resultado detalhado identifica ${dimensions} de origem.`;
+}
+
 renderDetail('postits');
 renderStudent();
+annotateStaticOrigins();
+updateContextVisibility();

@@ -2,6 +2,14 @@
 
 O projeto segue o Versionamento Semântico.
 
+## [0.6.1] - 2026-11-30
+
+### Corrigido
+
+- Resultados agregados passam a informar sua sala de origem quando “Todas as salas” está selecionado.
+- Resultados agregados passam a informar sua aula de origem quando “Todas as aulas” está selecionado.
+- A regra vale para listas, tabelas, interações, mídias, dispositivos, impressão e mapa da aula.
+
 ## [0.6.0] - 2026-11-30
 
 ### Alterado
