@@ -2,6 +2,13 @@
 
 O projeto segue o Versionamento Semântico.
 
+## [0.5.1] - 2026-11-30
+
+### Corrigido
+
+- Cabeçalho e rodapé alinhados ao padrão visual institucional do Ecossistema Class.
+- Espaçamentos, dimensões, botões, marcas e créditos refinados para maior consistência.
+
 ## [0.5.0] - 2026-11-30
 
 ### Adicionado
