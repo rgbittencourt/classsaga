@@ -2,6 +2,14 @@
 
 O projeto segue o Versionamento Semântico.
 
+## [0.6.0] - 2026-11-30
+
+### Alterado
+
+- Redesenho visual do painel com hierarquia mais clara, menor densidade de caixas e acabamento institucional.
+- Filtros, indicadores, tabelas, painéis e exportações passam a compartilhar o mesmo sistema visual.
+- Barras superior e inferior permanecem preservadas.
+
 ## [0.5.4] - 2026-11-30
 
 ### Corrigido
