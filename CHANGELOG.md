@@ -2,6 +2,14 @@
 
 O projeto segue o Versionamento Semântico.
 
+## [0.5.3] - 2026-11-30
+
+### Corrigido
+
+- Rodapé institucional refinado conforme o padrão visual do Ecossistema Class.
+- Assinatura tipográfica própria aplicada a `ClassSaga` e ao nome `Class`.
+- Endereço público do GitHub apresentado em peso normal e com seta diagonal.
+
 ## [0.5.2] - 2026-11-30
 
 ### Documentação
