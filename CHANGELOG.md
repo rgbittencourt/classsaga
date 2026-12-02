@@ -2,6 +2,12 @@
 
 O projeto segue o Versionamento Semântico.
 
+## [0.6.3] - 2026-12-02
+
+### Alterado
+
+- barra inferior alinhada integralmente ao padrão oficial do ClassAtelier.
+
 ## [0.6.2] - 2026-12-02
 
 ### Alterado
