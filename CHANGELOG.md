@@ -2,6 +2,12 @@
 
 O projeto segue o Versionamento Semântico.
 
+## [0.6.2] - 2026-12-02
+
+### Alterado
+
+- a barra inferior passa a creditar os Profs. Rogério Bittencourt e Luís Lindner, conforme o padrão do ClassAtelier.
+
 ## [0.6.1] - 2026-11-30
 
 ### Corrigido
