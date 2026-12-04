@@ -51,9 +51,16 @@ Eventos não podem transportar `noteText`, `postitText`, comentários privados, 
 
 ## Próximas integrações
 
-1. conectar os eventos reais do ClassNotlibro;
-2. autenticar o painel docente pelo contexto LTI;
-3. receber atividades e resultados do ClassGradus;
-4. agregar dados por sala, aula, período e estudante;
-5. aplicar retenção, anonimização e manutenção conforme política institucional.
+1. autenticar o painel docente pelo contexto LTI e trocar a sessão pelo fluxo ClassAtrium/ClassClavis;
+2. definir e aprovar, antes de qualquer coleta, as regras específicas de indicadores e retenção do ClassSaga;
+3. conectar somente os eventos reais aprovados do ClassNotlibro;
+4. receber atividades e resultados do ClassGradus;
+5. agregar dados por sala, aula, período e estudante;
+6. aplicar retenção, anonimização e manutenção conforme política institucional.
+
+## Autorização do backend
+
+A versão 0.7.0 implementa somente a fronteira de autorização. O cliente envia a sessão curta no cabeçalho `Authorization`; o backend nunca aceita token na URL. Antes de responder, ele consulta `POST /authorizations/check` no ClassClavis com a aplicação `classsaga`, a capacidade `notebook.analytics.read` e um `resourceId`. A concessão retornada é validada localmente contra o JWKS do ClassClavis.
+
+Nenhum evento é recebido ou armazenado nesta etapa.
 

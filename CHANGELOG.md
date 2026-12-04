@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.0 - 2026-12-03
+
+- fundação de backend autenticado integrada ao ClassClavis;
+- revalidação de licença e verificação Ed25519 de público, capacidade, recurso e validade;
+- rota de relatório sem coleta real, com indicadores vazios e negação por padrão;
+- testes de autorização positiva, negativa e adulteração de concessão.
+
 O projeto segue o Versionamento Semântico.
 
 ## [0.6.3] - 2026-12-02
