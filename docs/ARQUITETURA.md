@@ -1,6 +1,6 @@
 # Arquitetura inicial
 
-1. ClassNotlibro, ClassElenchos e ClassGradus emitem eventos no contrato comum.
+1. ClassNotlibro e ClassElenchos poderão emitir indicadores minimizados; a integração futura com ClassGradus terá contrato próprio.
 2. A entrada autenticada valida, minimiza e armazena os eventos.
 3. Agregadores produzem indicadores por sala, aula, atividade e aluno.
 4. O painel ClassSaga exige identidade docente e respeita o contexto LTI.

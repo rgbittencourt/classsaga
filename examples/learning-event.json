@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "id": "evt-tge101-001",
   "type": "annotation.highlight.created",
   "occurredAt": "2026-11-30T12:00:00-03:00",
@@ -18,7 +18,6 @@
     }
   },
   "data": {
-    "selectedText": "gestão educacional se torna digital",
     "color": "yellow",
     "position": { "paragraph": 3 }
   }

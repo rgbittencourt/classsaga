@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.0 - 2026-12-03
+
+- contrato 2 limitado a indicadores pedagógicos explicitamente permitidos;
+- eventos avaliativos reservados ao ClassGradus e recusados pelo ClassSaga;
+- descarte de texto destacado, URL completa e campos desconhecidos;
+- minuta de retenção e decisões pendentes, sem ativar ingestão ou armazenamento.
+
 ## 0.7.0 - 2026-12-03
 
 - fundação de backend autenticado integrada ao ClassClavis;

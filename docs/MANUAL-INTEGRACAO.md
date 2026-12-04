@@ -2,7 +2,7 @@
 
 ## Arquitetura
 
-O ClassNotlibro, o ClassElenchos e o ClassGradus produzem eventos. O ClassPuente fornece o contexto Moodle/LTI. O ClassSaga valida, minimiza, agrega e apresenta os indicadores autorizados.
+O ClassSaga está no início da implementação. No fluxo futuro, ClassNotlibro e ClassElenchos poderão produzir indicadores minimizados, enquanto a integração com ClassGradus dependerá de contrato próprio. O ClassPuente fornece o contexto Moodle/LTI. O ClassSaga valida, minimiza, agrega e apresenta somente os indicadores autorizados.
 
 Dados reais e vínculos nominais não serão armazenados no GitHub Pages. A demonstração pública usa somente dados fictícios.
 
@@ -38,7 +38,9 @@ O contrato remove campos não previstos, como user agent bruto ou identificadore
 
 ## Regras de privacidade
 
-Eventos não podem transportar `noteText`, `postitText`, comentários privados, interpretação do manuscrito ou respostas discursivas privadas. Destaques podem transportar o texto original da aula porque ele pertence ao material docente, não ao comentário do estudante.
+Eventos não podem transportar `noteText`, `postitText`, comentários privados, interpretação do manuscrito ou respostas discursivas privadas. O contrato 2 também descarta o texto original destacado, URLs completas e campos desconhecidos: contagem, tipo e posição pedagógica bastam para a finalidade inicial.
+
+O inventário completo de eventos, campos, retenção e decisões pendentes está em [Contrato de indicadores e retenção](CONTRATO-INDICADORES-E-RETENCAO.md).
 
 ## Limites de interpretação
 
