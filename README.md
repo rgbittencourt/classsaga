@@ -4,7 +4,7 @@ Centraliza relatórios e trajetórias de aprendizagem do Ecossistema Class.
 
 O ClassSaga está no início da implementação. Sua finalidade é futuramente reunir indicadores autorizados do ClassNotlibro e do ClassElenchos; a integração posterior com o ClassGradus dependerá de contrato próprio. Comentários, textos de post-its e demais conteúdos privados não fazem parte dos relatórios.
 
-Desde a versão `0.7.0`, o backend possui uma fundação autenticada. A versão `0.8.0` acrescenta o contrato minimizado de indicadores, ainda sem ingestão. A rota de relatório recalcula a licença no ClassClavis e valida, no servidor, assinatura, público, capacidade, recurso e validade da concessão curta. Ela ainda responde somente com uma estrutura vazia: a coleta real permanece desativada e o GitHub Pages continua usando apenas dados fictícios.
+Desde a versão `0.7.0`, o backend possui uma fundação autenticada. A versão `0.8.0` acrescentou o contrato minimizado de indicadores, e a `0.8.1` registra os parâmetros aprovados para o piloto exclusivamente docente. A rota de relatório recalcula a licença no ClassClavis e valida, no servidor, assinatura, público, capacidade, recurso e validade da concessão curta. Ela ainda responde somente com uma estrutura vazia: a coleta real permanece desativada e o GitHub Pages continua usando apenas dados fictícios.
 
 ## Backend local de homologação
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.1 - 2026-12-03
+
+- parâmetros conservadores do piloto aprovados para homologação;
+- ClassSaga definido como ferramenta exclusivamente docente, sem sessão, tela ou rota discente;
+- agregados permanentes limitados a dez estudantes e recortes internos a cinco, sem dedução por diferença;
+- coleta, armazenamento e exclusão real permanecem desativados e dependem de autorizações posteriores.
+
 ## 0.8.0 - 2026-12-03
 
 - contrato 2 limitado a indicadores pedagógicos explicitamente permitidos;
