@@ -6,7 +6,7 @@ export function createClassSagaApi({ authorizer } = {}) {
   return async function route(request) {
     const url = new URL(request.url);
     if (request.method === 'GET' && url.pathname === '/api/v1/health') {
-      return json({ status: 'ok', version: '0.8.1', dataMode: 'synthetic-only', authorizationMode: 'classclavis-enforce' });
+      return json({ status: 'ok', version: '0.9.0', dataMode: 'synthetic-only', authorizationMode: 'classclavis-enforce', academicReportSources: ['moodle', 'sigaa'], academicReportImportEnabled: false });
     }
     if (request.method === 'GET' && url.pathname === '/api/v1/reports/overview') {
       const authorization = await authorizer({

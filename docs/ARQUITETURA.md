@@ -1,9 +1,12 @@
 # Arquitetura inicial
 
-1. ClassNotlibro e ClassElenchos poderão emitir indicadores minimizados; a integração futura com ClassGradus terá contrato próprio.
-2. A entrada autenticada valida, minimiza e armazena os eventos.
-3. Agregadores produzem indicadores por sala, aula, atividade e aluno.
-4. O painel ClassSaga exige identidade docente e respeita o contexto LTI.
+1. Moodle e SIGAA são as fontes oficiais de turmas, atividades, resultados e notas autorizados para relatório.
+2. O ClassElenchos planeja e exporta atividades para aplicação; não fornece resultados ao ClassSaga.
+3. O ClassGradus atua na camada avaliativa e pode consultar ou registrar notas no Moodle e no SIGAA, mas não substitui essas plataformas como fonte oficial.
+4. Interações do ClassNotlibro somente podem complementar relatórios quando ocorrerem no contexto autenticado do Moodle e respeitarem o contrato minimizado.
+5. A entrada autenticada valida, minimiza e armazena os dados autorizados.
+6. Agregadores produzem indicadores por sala, aula, atividade e estudante conforme o papel docente.
+7. O painel ClassSaga exige identidade docente e contexto institucional válido.
 
 Cada sessão pode transportar uma classificação minimizada de dispositivo. Impressão e exportação são eventos distintos: solicitação do fluxo, fechamento do fluxo e geração de arquivo. Nenhum deles deve ser apresentado como comprovação de impressão física quando o navegador não fornecer essa certeza.
 

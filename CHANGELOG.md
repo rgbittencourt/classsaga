@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.9.0 - 2026-12-14
+
+- Moodle e SIGAA definidos como fontes acadêmicas oficiais dos relatórios;
+- ClassElenchos restrito ao planejamento e à exportação de atividades;
+- ClassGradus mantido na camada avaliativa, sem substituir as plataformas como fonte oficial;
+- contrato sintético agregado para aplicações, retomadas, objetivos e análises de itens;
+- leituras pedagógicas cautelosas sobre evolução, participação, dificuldade, discriminação e distratores;
+- nova área demonstrativa “Avaliações e retomadas”, sem ativar importação ou coleta real.
+
 ## 0.8.1 - 2026-12-03
 
 - parâmetros conservadores do piloto aprovados para homologação;

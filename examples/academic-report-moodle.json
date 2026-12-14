@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "sourceSystem": "moodle",
+  "snapshotId": "snapshot-2026-12-14",
+  "generatedAt": "2026-12-14T18:00:00-03:00",
+  "context": {
+    "platformId": "moodle-ifsc",
+    "courseId": "PCT0111",
+    "cohortId": "2026-2"
+  },
+  "activities": [
+    {
+      "activityId": "quiz-01",
+      "title": "Recuperação de conceitos",
+      "type": "quiz",
+      "itemVersion": "item-v2",
+      "objectiveIds": ["obj-01"],
+      "applications": [
+        { "kind": "initial", "date": "2026-12-01", "participants": 30, "averagePercent": 58, "completionPercent": 93 },
+        { "kind": "retake", "date": "2026-12-08", "participants": 27, "averagePercent": 76, "completionPercent": 90 }
+      ],
+      "itemAnalytics": [
+        {
+          "itemId": "item-03",
+          "itemVersion": "v2",
+          "objectiveId": "obj-01",
+          "bloom": "Analisar",
+          "responseCount": 30,
+          "difficulty": 0.25,
+          "discrimination": 0.1,
+          "distractors": [
+            { "optionId": "B", "selectionPercent": 35, "misconception": "Generaliza um caso isolado" }
+          ]
+        }
+      ]
+    }
+  ]
+}
+

@@ -5,7 +5,7 @@ import { createClassSagaApi } from '../src/api.mjs';
 test('expõe saúde sem dados reais e autorização em modo enforce', async () => {
   const route = createClassSagaApi({ authorizer: async () => ({ ok: true }) });
   const response = await route(new Request('https://saga.example/api/v1/health'));
-  assert.deepEqual(await response.json(), { status: 'ok', version: '0.8.1', dataMode: 'synthetic-only', authorizationMode: 'classclavis-enforce' });
+  assert.deepEqual(await response.json(), { status: 'ok', version: '0.9.0', dataMode: 'synthetic-only', authorizationMode: 'classclavis-enforce', academicReportSources: ['moodle', 'sigaa'], academicReportImportEnabled: false });
 });
 
 test('nega relatório quando o ClassClavis nega', async () => {

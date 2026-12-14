@@ -11,11 +11,13 @@ O ClassSaga é exclusivamente docente. O estudante nunca recebe sessão, tela, r
 ## 2. Fronteira entre ferramentas
 
 - **ClassNotlibro:** mantém o conteúdo privado do caderno e pode produzir somente eventos minimizados.
-- **ClassSaga:** recebe indicadores de interação autorizados e produz relatórios; não recebe textos privados nem evidências avaliativas.
+- **Moodle e SIGAA:** são as fontes oficiais de turmas, atividades, resultados e notas usados nos relatórios.
+- **ClassElenchos:** planeja e exporta atividades; não envia respostas, resultados nem notas ao ClassSaga.
+- **ClassSaga:** consulta dados acadêmicos autorizados nas fontes oficiais e pode receber indicadores minimizados de interação; não recebe textos privados.
 - **ClassGradus:** futuramente administrará tentativas, evidências, correção e notas sob contrato próprio.
 - **ClassClavis:** recalcula a autorização antes de cada consulta sensível.
 
-Eventos `activity.started`, `activity.attempted`, `activity.completed` e `grade.recorded` não pertencem ao contrato ClassSaga 2 e são recusados.
+Eventos brutos `activity.started`, `activity.attempted`, `activity.completed` e `grade.recorded` continuam fora do contrato de telemetria ClassSaga 2. Resultados acadêmicos serão lidos por um contrato separado de relatório Moodle/SIGAA, nunca disfarçados como eventos de navegação.
 
 ## 3. Indicadores permitidos
 
