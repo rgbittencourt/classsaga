@@ -4,7 +4,7 @@
 
 - Moodle e SIGAA definidos como fontes acadêmicas oficiais dos relatórios;
 - ClassElenchos restrito ao planejamento e à exportação de atividades;
-- ClassGradus mantido na camada avaliativa, sem substituir as plataformas como fonte oficial;
+- ClassGradus restrito à busca, organização, cálculo e lançamento de notas, sem correção de respostas;
 - contrato sintético agregado para aplicações, retomadas, objetivos e análises de itens;
 - leituras pedagógicas cautelosas sobre evolução, participação, dificuldade, discriminação e distratores;
 - nova área demonstrativa “Avaliações e retomadas”, sem ativar importação ou coleta real.
@@ -19,7 +19,7 @@
 ## 0.8.0 - 2026-12-03
 
 - contrato 2 limitado a indicadores pedagógicos explicitamente permitidos;
-- eventos avaliativos reservados ao ClassGradus e recusados pelo ClassSaga;
+- eventos brutos de notas recusados pelo contrato de telemetria do ClassSaga;
 - descarte de texto destacado, URL completa e campos desconhecidos;
 - minuta de retenção e decisões pendentes, sem ativar ingestão ou armazenamento.
 

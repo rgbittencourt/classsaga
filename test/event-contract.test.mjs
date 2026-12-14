@@ -17,7 +17,7 @@ test('normaliza evento seguro preservando identidade pseudônima', () => {
   assert.deepEqual(result.event.data, { color: 'yellow', position: { paragraph: 3 } });
 });
 
-test('recusa eventos avaliativos reservados ao ClassGradus', () => {
+test('recusa eventos brutos de notas no contrato de telemetria', () => {
   assert.equal(validateLearningEvent({ ...event, type: 'grade.recorded' }).ok, false);
   assert.equal(validateLearningEvent({ ...event, type: 'activity.attempted' }).ok, false);
 });

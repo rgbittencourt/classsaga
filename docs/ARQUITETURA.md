@@ -2,7 +2,7 @@
 
 1. Moodle e SIGAA são as fontes oficiais de turmas, atividades, resultados e notas autorizados para relatório.
 2. O ClassElenchos planeja e exporta atividades para aplicação; não fornece resultados ao ClassSaga.
-3. O ClassGradus atua na camada avaliativa e pode consultar ou registrar notas no Moodle e no SIGAA, mas não substitui essas plataformas como fonte oficial.
+3. O ClassGradus atua somente com notas: pode buscá-las, organizá-las, calculá-las ou lançá-las no Moodle e no SIGAA. Ele não corrige respostas e não substitui essas plataformas como fonte oficial.
 4. Interações do ClassNotlibro somente podem complementar relatórios quando ocorrerem no contexto autenticado do Moodle e respeitarem o contrato minimizado.
 5. A entrada autenticada valida, minimiza e armazena os dados autorizados.
 6. Agregadores produzem indicadores por sala, aula, atividade e estudante conforme o papel docente.

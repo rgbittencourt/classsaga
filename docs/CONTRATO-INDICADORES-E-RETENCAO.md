@@ -14,7 +14,7 @@ O ClassSaga é exclusivamente docente. O estudante nunca recebe sessão, tela, r
 - **Moodle e SIGAA:** são as fontes oficiais de turmas, atividades, resultados e notas usados nos relatórios.
 - **ClassElenchos:** planeja e exporta atividades; não envia respostas, resultados nem notas ao ClassSaga.
 - **ClassSaga:** consulta dados acadêmicos autorizados nas fontes oficiais e pode receber indicadores minimizados de interação; não recebe textos privados.
-- **ClassGradus:** futuramente administrará tentativas, evidências, correção e notas sob contrato próprio.
+- **ClassGradus:** trabalha somente com notas — busca, organização, cálculo e lançamento conforme a integração disponível. Não corrige respostas nem avalia evidências.
 - **ClassClavis:** recalcula a autorização antes de cada consulta sensível.
 
 Eventos brutos `activity.started`, `activity.attempted`, `activity.completed` e `grade.recorded` continuam fora do contrato de telemetria ClassSaga 2. Resultados acadêmicos serão lidos por um contrato separado de relatório Moodle/SIGAA, nunca disfarçados como eventos de navegação.

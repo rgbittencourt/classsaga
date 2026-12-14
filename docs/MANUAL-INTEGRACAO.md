@@ -2,7 +2,7 @@
 
 ## Arquitetura
 
-O ClassSaga está no início da implementação. Moodle e SIGAA serão as fontes oficiais dos dados acadêmicos usados nos relatórios. O ClassElenchos somente planeja e exporta atividades, sem enviar resultados ao ClassSaga. O ClassGradus atua sobre avaliações e notas nas plataformas; o ClassPuente pode fornecer contexto Moodle/LTI. O ClassSaga valida, minimiza, agrega e apresenta somente os dados autorizados.
+O ClassSaga está no início da implementação. Moodle e SIGAA serão as fontes oficiais dos dados acadêmicos usados nos relatórios. O ClassElenchos somente planeja e exporta atividades, sem enviar resultados ao ClassSaga. O ClassGradus trabalha exclusivamente com notas e não realiza correções; o ClassPuente pode fornecer contexto Moodle/LTI. O ClassSaga valida, minimiza, agrega e apresenta somente os dados autorizados.
 
 Dados reais e vínculos nominais não serão armazenados no GitHub Pages. A demonstração pública usa somente dados fictícios.
 
@@ -58,7 +58,7 @@ O inventário completo de eventos, campos, retenção e decisões pendentes est�
 3. conectar somente os eventos reais aprovados do ClassNotlibro;
 4. consultar atividades, resultados e notas autorizados no Moodle e no SIGAA;
 5. agregar dados por sala, aula, período e estudante;
-6. usar o ClassGradus como agente da camada avaliativa, sem transformá-lo na fonte oficial dos relatórios;
+6. manter o ClassGradus restrito à busca, organização, cálculo e lançamento de notas, sem atribuir a ele correção ou análise pedagógica;
 7. aplicar retenção, anonimização e manutenção conforme política institucional.
 
 ## Autorização do backend

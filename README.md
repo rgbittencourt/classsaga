@@ -2,7 +2,7 @@
 
 Centraliza relatórios e trajetórias de aprendizagem do Ecossistema Class.
 
-O ClassSaga está no início da implementação. Sua finalidade é produzir relatórios docentes a partir de dados autorizados das fontes acadêmicas oficiais: Moodle e SIGAA. O ClassElenchos apenas planeja e exporta atividades; não envia respostas, resultados ou notas ao ClassSaga. O ClassGradus atua na camada avaliativa, consultando ou registrando notas nas plataformas conforme as integrações disponíveis. Comentários, textos de post-its e demais conteúdos privados não fazem parte dos relatórios.
+O ClassSaga está no início da implementação. Sua finalidade é produzir relatórios docentes a partir de dados autorizados das fontes acadêmicas oficiais: Moodle e SIGAA. O ClassElenchos apenas planeja e exporta atividades; não envia respostas, resultados ou notas ao ClassSaga. O ClassGradus atua somente com notas, podendo buscá-las, organizá-las, calculá-las ou lançá-las nas plataformas conforme as integrações disponíveis; ele não realiza correções. Comentários, textos de post-its e demais conteúdos privados não fazem parte dos relatórios.
 
 O ClassElenchos pode antecipar a lógica pedagógica de leitura — objetivo, evidência esperada, concepções representadas pelos distratores e cautelas de interpretação. O ClassSaga concretiza a análise ao combinar essa descrição com os resultados efetivamente registrados no Moodle ou no SIGAA.
 
